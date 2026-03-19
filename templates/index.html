@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Speech Emotion Recognition</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        h1 {
+            font-size: 36px;
+        }
+
+        .title {
+            font-size: 18px;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 30px;
+            margin: 40px auto;
+            width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .emotion {
+            font-size: 28px;
+            color: #667eea;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Speech Emotion Recognition</h1>
+
+    <div class="title">
+        Hybrid Deep Learning Architecture Using Attention-Driven Analysis  
+        for Optimal Multi-Scale Speech Processing  
+        <br><br>
+        
+    </div>
+
+    <div class="card">
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".wav" required><br>
+            <button type="submit">Upload & Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            Detected Emotion:
+            <div class="emotion">{{ prediction }}</div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        Developed using CNN + LSTM + Attention Model 
+    </div>
+
+</div>
+
+</body>
+</html>
